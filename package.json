@@ -1,0 +1,413 @@
+{
+  "name": "algorithm-complexity-analyzer-pro",
+  "displayName": "Algorithm Complexity Analyzer Pro",
+  "description": "Analise a complexidade de algoritmos em tempo real com visualizações interativas e comparações entre linguagens",
+  "version": "1.4.10",
+  "publisher": "estevamsouza",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/estevam5s/algorithm-complexity-analyzer-pro.git"
+  },
+  "homepage": "https://github.com/estevam5s/algorithm-complexity-analyzer-pro#readme",
+  "bugs": {
+    "url": "https://github.com/estevam5s/algorithm-complexity-analyzer-pro/issues"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Education",
+    "Debuggers",
+    "Data Science",
+    "Visualization"
+  ],
+  "keywords": [
+    "algorithm",
+    "complexity",
+    "big-o",
+    "performance",
+    "education",
+    "analysis"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:python",
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onLanguage:java"
+  ],
+  "main": "./src/extension.js",
+  "icon": "./assets/algoritmos.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "algorithmAnalyzer.analyzeFile",
+        "title": "📊 Analyze Algorithm Complexity",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.testCompleteFileAnalysis",
+        "title": "🧪 Test AI Complexity Analysis",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.openDashboard",
+        "title": "🎯 Open Dashboard",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.compareAlgorithms",
+        "title": "⚡ Compare Algorithms",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.runPerformanceTest",
+        "title": "🚀 Run Performance Test",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.showBigOGuide",
+        "title": "📚 Big O Notation Guide",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.generateAdvancedReport",
+        "title": "📋 Gerar Relatório de Complexidade Avançado",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.algorithmLibrary",
+        "title": "📚 Algorithm Library",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.configureApiKey",
+        "title": "🔑 Configure API Key",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.refreshViews",
+        "title": "🔄 Refresh Views",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "educationalPlatform.itemClicked",
+        "title": "Educational Platform Item Clicked",
+        "category": "Educational Platform"
+      },
+      {
+        "command": "algorithmAnalyzer.parallelProcessing",
+        "title": "⚡ Parallel Processing Analyzer",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.learningAssistant",
+        "title": "🎓 Algorithm Learning Assistant",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmResources.openWebsite",
+        "title": "🌐 Abrir Site de Algoritmos",
+        "category": "Algorithm Resources"
+      },
+      {
+        "command": "algorithmResources.downloadBook",
+        "title": "📖 Download Livro",
+        "category": "Algorithm Resources"
+      },
+      {
+        "command": "algorithmResources.openBook",
+        "title": "📚 Abrir Livro",
+        "category": "Algorithm Resources"
+      },
+      {
+        "command": "algorithmResources.test",
+        "title": "🧪 Teste de Comandos",
+        "category": "Algorithm Resources"
+      },
+      {
+        "command": "algorithmAnalyzer.analyzeBigOSelection",
+        "title": "🔍 Analisar Complexidade Big O (Seleção)",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.testBigOMenu",
+        "title": "🧪 Testar Menu Big O",
+        "category": "Algorithm Analyzer"
+      },
+      {
+        "command": "algorithmAnalyzer.analyzeBigOFromPalette",
+        "title": "🔍 Analisar Big O da Seleção (Paleta)",
+        "category": "Algorithm Analyzer"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "algorithm-analyzer-activity",
+          "title": "Algorithm Complexity Analyzer",
+          "icon": "$(graph-line)"
+        }
+      ]
+    },
+    "views": {
+      "algorithm-analyzer-activity": [
+        {
+          "id": "algorithm-analyzer-dashboard",
+          "name": "📊 Dashboard",
+          "type": "webview"
+        },
+        {
+          "id": "algorithm-analyzer-tools",
+          "name": "🛠️ Analysis Tools",
+          "type": "tree"
+        },
+        {
+          "id": "algorithm-analyzer-language-selector",
+          "name": "🌐 Language Selector",
+          "type": "tree"
+        },
+        {
+          "id": "algorithm-analyzer-history",
+          "name": "📈 Analysis History",
+          "type": "tree"
+        },
+        {
+          "id": "educational-platform",
+          "name": "🎓 Plataforma Educacional",
+          "type": "tree"
+        },
+        {
+          "id": "algorithm-resources",
+          "name": "📚 Recursos",
+          "type": "tree"
+        },
+        {
+          "id": "algorithm-analyzer-settings",
+          "name": "⚙️ Settings",
+          "type": "tree"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "algorithm-result",
+        "aliases": [
+          "Algorithm Result"
+        ],
+        "extensions": [
+          ".algo-result"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Algorithm Analyzer",
+      "properties": {
+        "algorithmAnalyzer.enableRealTimeAnalysis": {
+          "type": "boolean",
+          "default": true,
+          "description": "Análise em tempo real enquanto digita"
+        },
+        "algorithmAnalyzer.showComplexityInline": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar complexidade inline no código"
+        },
+        "algorithmAnalyzer.autoRunTests": {
+          "type": "boolean",
+          "default": false,
+          "description": "Executar testes automaticamente"
+        },
+        "algorithmAnalyzer.useGeminiAI": {
+          "type": "boolean",
+          "default": true,
+          "description": "Usar Google Gemini AI para análise avançada de código"
+        },
+        "algorithmAnalyzer.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Sua chave da API do Google Gemini. Sem ela, os recursos de IA ficam desligados.",
+          "scope": "application"
+        },
+        "algorithmAnalyzer.enablePerformanceMonitoring": {
+          "type": "boolean",
+          "default": true,
+          "description": "Monitorar performance de algoritmos em tempo real"
+        },
+        "algorithmAnalyzer.enableMemoryAnalysis": {
+          "type": "boolean",
+          "default": false,
+          "description": "Análise de uso de memória dos algoritmos"
+        },
+        "algorithmAnalyzer.enableCodeQualityCheck": {
+          "type": "boolean",
+          "default": true,
+          "description": "Verificação automática de qualidade do código"
+        },
+        "algorithmAnalyzer.enableSmartSuggestions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sugestões inteligentes de otimização"
+        },
+        "algorithmAnalyzer.enableComplexityAlerts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Alertas quando complexidade excede limites"
+        },
+        "algorithmAnalyzer.enableAutoDocumentation": {
+          "type": "boolean",
+          "default": false,
+          "description": "Gerar documentação automática de complexidade"
+        },
+        "algorithmAnalyzer.enableBenchmarking": {
+          "type": "boolean",
+          "default": false,
+          "description": "Benchmark automático contra algoritmos padrão"
+        },
+        "algorithmAnalyzer.enableDeepAnalysis": {
+          "type": "boolean",
+          "default": false,
+          "description": "Análise profunda com IA para otimizações avançadas"
+        },
+        "algorithmAnalyzer.enableCollaborativeInsights": {
+          "type": "boolean",
+          "default": false,
+          "description": "Compartilhar insights de performance com time"
+        },
+        "algorithmAnalyzer.enablePredictiveAnalysis": {
+          "type": "boolean",
+          "default": false,
+          "description": "Previsão de performance com datasets maiores"
+        },
+        "algorithmAnalyzer.complexityThreshold": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "extreme"
+          ],
+          "default": "medium",
+          "description": "Limite para alertas de complexidade"
+        },
+        "algorithmAnalyzer.analysisDepth": {
+          "type": "string",
+          "enum": [
+            "quick",
+            "standard",
+            "thorough",
+            "comprehensive"
+          ],
+          "default": "standard",
+          "description": "Profundidade da análise de código"
+        },
+        "algorithmAnalyzer.notificationLevel": {
+          "type": "string",
+          "enum": [
+            "silent",
+            "minimal",
+            "normal",
+            "verbose"
+          ],
+          "default": "normal",
+          "description": "Nível de notificações do sistema"
+        },
+        "algorithmAnalyzer.complexityFilters": {
+          "type": "array",
+          "default": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n log n)",
+            "O(n^2)",
+            "O(n^3)",
+            "O(2^n)",
+            "O(n!)"
+          ],
+          "description": "Filtros de complexidade para análise"
+        },
+        "algorithmAnalyzer.ignorePatterns": {
+          "type": "array",
+          "default": [
+            "node_modules/**",
+            "*.min.js",
+            "dist/**",
+            "build/**"
+          ],
+          "description": "Padrões de arquivos a serem ignorados na análise"
+        },
+        "algorithmAnalyzer.performanceThresholds": {
+          "type": "object",
+          "default": {
+            "timeComplexity": "O(n^2)",
+            "spaceComplexity": "O(n)",
+            "executionTime": 1000,
+            "memoryUsage": 100
+          },
+          "description": "Limites de performance para alertas"
+        },
+        "algorithmAnalyzer.languageSettings": {
+          "type": "object",
+          "default": {
+            "javascript": {
+              "enabled": true,
+              "strictMode": false,
+              "includeComments": true
+            },
+            "typescript": {
+              "enabled": true,
+              "strictMode": true,
+              "includeComments": true
+            },
+            "python": {
+              "enabled": true,
+              "strictMode": false,
+              "includeComments": true
+            }
+          },
+          "description": "Configurações específicas por linguagem"
+        },
+        "algorithmAnalyzer.supabaseUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Endereço do seu projeto Supabase, para a Plataforma Educacional."
+        },
+        "algorithmAnalyzer.supabaseAnonKey": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Chave pública (anon) do seu projeto Supabase."
+        },
+        "algorithmAnalyzer.studentAccessKey": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Chave de acesso dos alunos na Plataforma Educacional."
+        }
+      }
+    }
+  },
+  "menus": {
+    "editor/context": [
+      {
+        "command": "algorithmAnalyzer.analyzeBigOSelection",
+        "when": "editorHasSelection",
+        "group": "navigation@10"
+      }
+    ]
+  },
+  "scripts": {
+    "verificar": "node scripts/verificar.mjs",
+    "empacotar": "npx --yes @vscode/vsce@3 package"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "chart.js": "^4.4.0",
+    "d3": "^7.8.5",
+    "dotenv": "^16.6.1",
+    "mathjs": "^12.0.0"
+  },
+  "license": "MIT"
+}
